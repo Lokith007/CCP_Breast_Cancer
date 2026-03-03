@@ -1,0 +1,349 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #fef6f9;
+  color: #243045;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 24px 24px 12px;
+  background: linear-gradient(135deg, #ffe3ef, #fdf2ff);
+  border-bottom: 1px solid rgba(255, 182, 193, 0.4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #ff6fa2;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #213547;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: #5f6473;
+  max-width: 640px;
+  font-size: 0.95rem;
+}
+
+.app-main {
+  flex: 1;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.upload-section,
+.result-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.upload-dropzone {
+  position: relative;
+  border-radius: 18px;
+  padding: 32px 24px;
+  border: 2px dashed rgba(255, 111, 162, 0.6);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upload-dropzone.dragging {
+  border-color: #ff6fa2;
+  background: #fff5f9;
+  box-shadow: 0 0 0 4px rgba(255, 111, 162, 0.1);
+}
+
+.upload-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.upload-dropzone h2 {
+  margin: 4px 0;
+  font-size: 1.2rem;
+}
+
+.upload-dropzone p {
+  margin: 4px 0 16px;
+  font-size: 0.95rem;
+  color: #61667a;
+}
+
+.upload-dropzone input[type="file"] {
+  display: none;
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #ff6fa2;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 8px 18px rgba(255, 111, 162, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.upload-button:hover {
+  transform: translateY(-1px);
+  background: #ff4f90;
+  box-shadow: 0 10px 22px rgba(255, 111, 162, 0.4);
+}
+
+.upload-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(255, 111, 162, 0.3);
+}
+
+.file-info {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: #555a6b;
+}
+
+.file-name {
+  font-weight: 600;
+}
+
+.file-size {
+  opacity: 0.8;
+}
+
+.preview-card {
+  margin-top: 8px;
+  border-radius: 16px;
+  padding: 12px;
+  background: white;
+  border: 1px solid rgba(255, 182, 193, 0.5);
+}
+
+.preview-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: #444b63;
+}
+
+.preview-card img {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #111827;
+}
+
+.primary-button {
+  margin-top: 12px;
+  align-self: flex-start;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: #243045;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(14, 22, 42, 0.32);
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  background: #a0a6b7;
+  box-shadow: none;
+}
+
+.primary-button:not(:disabled):hover {
+  background: #151e30;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(14, 22, 42, 0.4);
+}
+
+.error-banner {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffe2e5;
+  border: 1px solid #ff9aa8;
+  color: #a1273b;
+  font-size: 0.9rem;
+}
+
+.result-card {
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+  background: white;
+  border: 1px solid rgba(255, 182, 193, 0.6);
+  box-shadow: 0 10px 24px rgba(255, 182, 193, 0.35);
+}
+
+.result-card.empty {
+  background: linear-gradient(145deg, #fff9fc, #ffeef6);
+  border-style: dashed;
+  color: #6b7280;
+}
+
+.result-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: #243045;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.result-pill {
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #fdf2f7;
+}
+
+.result-pill .label {
+  display: block;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.result-pill .value {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.result-pill .prediction.benign {
+  color: #0d9488;
+}
+
+.result-pill .prediction.malignant {
+  color: #b91c1c;
+}
+
+.result-pill.risk-low {
+  background: #ecfdf3;
+  color: #166534;
+}
+
+.result-pill.risk-medium {
+  background: #fef9c3;
+  color: #92400e;
+}
+
+.result-pill.risk-high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.result-details h4 {
+  margin: 6px 0 4px;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.result-details p {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.disclaimer-card {
+  margin-top: 10px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: #fff7fa;
+  border: 1px solid rgba(255, 182, 193, 0.6);
+  font-size: 0.86rem;
+  color: #6b7280;
+}
+
+.disclaimer-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: #b91c64;
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 27, 38, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  color: white;
+  text-align: center;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 4px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffbed7;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
